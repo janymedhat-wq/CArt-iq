@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CartIQ | Autonomous Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.7s ease, color 0.7s ease;
+        }
+
+        .lab-mode {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .border-theme {
+            border-color: rgba(0,0,0,0.05);
+        }
+        .lab-mode .border-theme {
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .bg-card-theme {
+            background-color: #f9f9f9;
+        }
+        .lab-mode .bg-card-theme {
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        .text-sub {
+            color: #737373;
+        }
+        .lab-mode .text-sub {
+            color: #a3a3a3;
+        }
+
+        /* Video container styling */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 2.5rem;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-8 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-8 flex items-center justify-between">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div id="logo-box" class="w-10 h-10 bg-black text-white flex items-center justify-center rounded-sm transition-all group-hover:scale-110">
+                    <span class="font-black text-xl tracking-tighter italic">C</span>
+                </div>
+                <span class="text-xl font-black tracking-[0.2em] uppercase">CartIQ</span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em]">
+                <a href="#mission" class="opacity-40 hover:opacity-100 transition-opacity">Mission</a>
+                <a href="#fleet" class="opacity-40 hover:opacity-100 transition-opacity">Fleet View</a>
+                
+                <div class="h-4 w-[1px] bg-black/10 border-theme"></div>
+
+                <button onclick="toggleTheme()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-theme hover:border-black transition-all">
+                    <span id="theme-icon"><i class="fas fa-moon"></i></span>
+                    <span id="theme-text">Lab Mode</span>
+                </button>
+
+                <a href="#booking" class="px-8 py-3 bg-black text-white font-black hover:bg-neutral-800 transition-all duration-300" id="nav-cta">
+                    Request Access
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-64 pb-32 px-8 overflow-hidden text-center">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 border border-theme text-[10px] font-bold tracking-[0.3em] uppercase mb-12 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Autonomous Fleet v4.0
+            </div>
+            <h1 class="text-6xl md:text-[120px] font-black leading-[0.8] tracking-tighter mb-12 uppercase">
+                WE MOVE <br /><span class="italic opacity-10 underline decoration-1 underline-offset-8">EVERYTHING.</span>
+            </h1>
+            <p class="text-xl text-sub max-w-2xl mx-auto mb-16 leading-relaxed font-light">
+                Deleting manual labor from the retail floor. High-speed, autonomous movement for the world's largest chains.
+            </p>
+            <div class="flex justify-center">
+                <a href="#booking" id="hero-cta" class="px-12 py-6 bg-black text-white font-bold uppercase text-[10px] tracking-[0.4em] transition-all flex items-center justify-center gap-3">
+                    Deploy Fleet <i class="fas fa-arrow-right text-[12px]"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Fleet Video Section -->
+    <section id="fleet" class="px-8 pb-40">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-2xl text-left">
+                    <span class="text-[10px] font-bold tracking-[0.4em] uppercase opacity-40 block mb-6">Visual Proof</span>
+                    <h2 class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9]">Fleet in <br />Motion.</h2>
+                </div>
+                <div class="hidden md:block p-4 border border-theme rounded-xl">
+                    <div class="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest">
+                        <span class="text-blue-500"><i class="fas fa-video"></i></span>
+                        <span>Live Documentation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Video Slot 1 (UNMUTED) -->
+                <div class="group relative aspect-[9/16] w-full bg-black overflow-hidden border border-theme rounded-[2.5rem] shadow-2xl transition-all hover:scale-[1.02] duration-500">
+                    <!-- Removed 'muted' attribute to allow sound -->
+                    <video id="unmuted-video" autoplay loop playsinline class="grayscale contrast-125 opacity-70 group-hover:opacity-100 transition-all duration-700">
+                        <source src="product1.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between z-10 text-white pointer-events-none">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-black/40 backdrop-blur-md px-3 py-1 rounded-sm border border-white/10 flex items-center gap-2">
+                                <span class="text-[9px] font-black uppercase">NAV_TEST_01</span>
+                                <i class="fas fa-volume-up text-[8px] text-blue-400"></i>
+                            </div>
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span><span class="text-[9px] font-black opacity-60 uppercase">Stream + Audio</span></div>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest">Obstacle Avoidance</span>
+                            <div class="h-[1px] w-full bg-white/20"><div class="h-full bg-white w-1/3"></div></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center bg-neutral-900 group-hover:bg-neutral-800 transition-colors pointer-events-none video-placeholder">
+                         <span class="text-[10px] font-black uppercase tracking-widest opacity-20">Video Slot 01 (Audio On)</span>
+                    </div>
+                </div>
+
+                <!-- Video Slot 2 -->
+                <div class="group relative aspect-[9/16] w-full bg-black overflow-hidden border border-theme rounded-[2.5rem] shadow-2xl transition-all hover:scale-[1.02] duration-500">
+                    <video autoplay muted loop playsinline class="grayscale contrast-125 opacity-70 group-hover:opacity-100 transition-all duration-700">
+                        <source src="product2.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between z-10 text-white pointer-events-none">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-black/40 backdrop-blur-md px-3 py-1 rounded-sm border border-white/10"><span class="text-[9px] font-black uppercase">LOAD_SEQ_02</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span><span class="text-[9px] font-black opacity-60 uppercase">Stream</span></div>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest">Auto-Restock</span>
+                            <div class="h-[1px] w-full bg-white/20"><div class="h-full bg-white w-2/3"></div></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center bg-neutral-900 group-hover:bg-neutral-800 transition-colors pointer-events-none video-placeholder">
+                         <span class="text-[10px] font-black uppercase tracking-widest opacity-20">Video Slot 02</span>
+                    </div>
+                </div>
+
+                <!-- Video Slot 3 -->
+                <div class="group relative aspect-[9/16] w-full bg-black overflow-hidden border border-theme rounded-[2.5rem] shadow-2xl transition-all hover:scale-[1.02] duration-500">
+                    <video autoplay muted loop playsinline class="grayscale contrast-125 opacity-70 group-hover:opacity-100 transition-all duration-700">
+                        <source src="product3.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between z-10 text-white pointer-events-none">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-black/40 backdrop-blur-md px-3 py-1 rounded-sm border border-white/10"><span class="text-[9px] font-black uppercase">DOCK_MGR_03</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span><span class="text-[9px] font-black opacity-60 uppercase">Stream</span></div>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-black uppercase tracking-widest">Precision Docking</span>
+                            <div class="h-[1px] w-full bg-white/20"><div class="h-full bg-white w-full"></div></div>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center bg-neutral-900 group-hover:bg-neutral-800 transition-colors pointer-events-none video-placeholder">
+                         <span class="text-[10px] font-black uppercase tracking-widest opacity-20">Video Slot 03</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="booking" class="py-40 px-8 bg-card-theme border-y border-theme">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24">
+            <div class="space-y-12">
+                <h2 class="text-5xl font-black tracking-tighter uppercase">Request Fleet <br />Onboarding.</h2>
+                <div id="ai-insight-box" class="p-8 border border-theme bg-white lab-mode:bg-black relative min-h-[160px] flex flex-col justify-center">
+                    <p id="ai-placeholder" class="text-sm opacity-20 italic">Enter details to generate AI deployment strategy...</p>
+                    <div id="ai-content" class="hidden">
+                        <div class="flex items-center gap-2 text-blue-500 mb-4">
+                            <i class="fas fa-sparkles text-[12px]"></i>
+                            <span class="text-[10px] font-black uppercase tracking-widest">AI Strategist</span>
+                        </div>
+                        <p id="ai-text" class="text-sm italic font-light opacity-70 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-10 md:p-16 bg-white lab-mode:bg-black border border-theme shadow-2xl">
+                <form id="booking-form" class="space-y-8">
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black uppercase tracking-widest opacity-40">Company</label>
+                        <input id="form-company" required type="text" class="w-full bg-transparent border-b border-current/10 py-4 outline-none focus:border-blue-500 transition-all font-light" placeholder="ENTERPRISE NAME">
+                    </div>
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-black uppercase tracking-widest opacity-40">Email</label>
+                        <input required type="email" class="w-full bg-transparent border-b border-current/10 py-4 outline-none focus:border-blue-500 transition-all font-light" placeholder="CONTACT@DOMAIN.COM">
+                    </div>
+                    <div class="flex flex-col gap-4 pt-8">
+                        <button type="button" onclick="generateAiStrategy()" class="w-full py-4 border border-theme text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-blue-500 hover:text-white transition-all">
+                            <i class="fas fa-wand-magic-sparkles"></i> AI ROI Analysis
+                        </button>
+                        <button type="submit" id="submit-btn" class="w-full py-6 bg-black text-white font-black uppercase text-[10px] tracking-widest shadow-xl hover:bg-neutral-800 transition-all">
+                            Submit Request
+                        </button>
+                    </div>
+                </form>
+                <div id="success-msg" class="hidden text-center py-10">
+                    <i class="fas fa-check-circle text-6xl text-green-500 mb-8"></i>
+                    <h3 class="text-2xl font-black uppercase">Confirmed.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 px-8 text-center opacity-30">
+        <p class="text-[10px] font-black uppercase tracking-[0.5em]">© 2026 CartIQ Systems // All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const apiKey = "";
+        let isDarkMode = false;
+
+        // Auto-hide placeholders if video sources are found
+        document.querySelectorAll('video').forEach(vid => {
+            vid.oncanplay = function() {
+                this.parentElement.querySelector('.video-placeholder')?.classList.add('hidden');
+            };
+        });
+
+        // Browser Hack: Audio usually requires a user click to play
+        // This will unmute the video as soon as the user clicks anywhere on the page
+        document.body.addEventListener('click', function() {
+            const video = document.getElementById('unmuted-video');
+            if (video) {
+                video.muted = false;
+                video.play().catch(e => console.log("Audio play blocked until interaction"));
+            }
+        }, { once: true });
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('lab-mode', isDarkMode);
+            const navCta = document.getElementById('nav-cta');
+            const heroCta = document.getElementById('hero-cta');
+            const submitBtn = document.getElementById('submit-btn');
+            const logoBox = document.getElementById('logo-box');
+            
+            [navCta, heroCta, submitBtn, logoBox].forEach(el => {
+                el.classList.toggle('bg-white');
+                el.classList.toggle('text-black');
+                el.classList.toggle('bg-black');
+                el.classList.toggle('text-white');
+            });
+
+            document.getElementById('theme-icon').innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            document.getElementById('theme-text').innerText = isDarkMode ? 'Light Mode' : 'Lab Mode';
+        }
+
+        async function generateAiStrategy() {
+            const company = document.getElementById('form-company').value;
+            if (!company) { alert("Enter company name."); return; }
+
+            const placeholder = document.getElementById('ai-placeholder');
+            const content = document.getElementById('ai-content');
+            const aiText = document.getElementById('ai-text');
+
+            placeholder.innerText = "Analyzing fleet logistics...";
+            placeholder.classList.add('animate-pulse');
+
+            const prompt = `Give a 1-sentence aggressive business benefit for ${company} using autonomous retail robots.`;
+            
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const data = await response.json();
+                aiText.innerText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Ready to scale.";
+                placeholder.classList.add('hidden');
+                content.classList.remove('hidden');
+            } catch (err) {
+                placeholder.innerText = "Error analyzing strategy.";
+            }
+        }
+
+        document.getElementById('booking-form').onsubmit = (e) => {
+            e.preventDefault();
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+        };
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'backdrop-blur-md', 'border-b', 'border-theme');
+                nav.style.backgroundColor = isDarkMode ? 'rgba(0,0,0,0.8)' : 'rgba(255,255,255,0.8)';
+            } else {
+                nav.classList.remove('py-4', 'backdrop-blur-md', 'border-b', 'border-theme');
+                nav.style.backgroundColor = 'transparent';
+            }
+        });
+    </script>
+</body>
+</html>
